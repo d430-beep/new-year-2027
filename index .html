@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#060919" />
+    <title>Happy New Year 2027 — Golden Midnight Celebration</title>
+    <meta
+      name="description"
+      content="Ring in 2027 with a live countdown, interactive fireworks, 2026 reflection wall, and shareable luxury New Year wishes."
+    />
+
+    <!-- Fonts: Playfair Display & Cinzel for headings, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Full-screen canvas for fireworks, sparkles, lanterns & gold confetti -->
+    <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+    <!-- Ambient radial aura -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Sticky Glass Header -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#hero" class="brand-logo" aria-label="Happy New Year 2027 Home">
+          <span class="brand-spark" aria-hidden="true">✦</span>
+          <span class="brand-text">NYE <strong>2027</strong></span>
+        </a>
+
+        <nav class="header-nav" aria-label="Sections">
+          <a href="#hero" class="nav-pill">Countdown</a>
+          <a href="#tap-game" class="nav-pill">Fireworks</a>
+          <a href="#moments-2026" class="nav-pill">2026</a>
+          <a href="#wish-generator" class="nav-pill">Wishes</a>
+        </nav>
+
+        <button
+          type="button"
+          id="sound-toggle-btn"
+          class="sound-btn"
+          aria-pressed="false"
+          aria-label="Enable celebration sound"
+          title="Toggle celebration audio"
+        >
+          <span class="sound-icon" id="sound-icon" aria-hidden="true">🔇</span>
+          <span class="sound-label" id="sound-label">Muted</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- HERO & COUNTDOWN -->
+      <section id="hero" class="section hero-section">
+        <div class="container hero-container">
+          <div class="eyebrow-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="countdown-status-text">Countdown to 1 January 2027 • Local Time</span>
+          </div>
+
+          <h1 class="hero-title">Happy New Year 2027</h1>
+          <p class="hero-subtitle">
+            Step into a luminous year of golden horizons, cherished memories, and midnight magic.
+          </p>
+
+          <!-- Countdown Grid with Progress Rings -->
+          <div
+            class="countdown-grid"
+            id="countdown-grid"
+            role="timer"
+            aria-live="off"
+            aria-label="Time remaining until January 1, 2027"
+          >
+            <div class="countdown-tile glass-card" data-unit="days">
+              <div class="ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="gold-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f7e7ce" />
+                      <stop offset="50%" stop-color="#e5be53" />
+                      <stop offset="100%" stop-color="#b8860b" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle class="ring-fill" id="ring-days" cx="60" cy="60" r="52" />
+                </svg>
+                <span class="countdown-value tabular-nums" id="cd-days">00</span>
+              </div>
+              <span class="countdown-label">Days</span>
+            </div>
+
+            <div class="countdown-tile glass-card" data-unit="hours">
+              <div class="ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle class="ring-fill" id="ring-hours" cx="60" cy="60" r="52" />
+                </svg>
+                <span class="countdown-value tabular-nums" id="cd-hours">00</span>
+              </div>
+              <span class="countdown-label">Hours</span>
+            </div>
+
+            <div class="countdown-tile glass-card" data-unit="minutes">
+              <div class="ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle class="ring-fill" id="ring-minutes" cx="60" cy="60" r="52" />
+                </svg>
+                <span class="countdown-value tabular-nums" id="cd-minutes">00</span>
+              </div>
+              <span class="countdown-label">Minutes</span>
+            </div>
+
+            <div class="countdown-tile glass-card" data-unit="seconds">
+              <div class="ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle class="ring-fill" id="ring-seconds" cx="60" cy="60" r="52" />
+                </svg>
+                <span class="countdown-value tabular-nums" id="cd-seconds">00</span>
+              </div>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+
+          <!-- Hero Controls -->
+          <div class="hero-controls glass-card-secondary">
+            <label class="switch-control" for="auto-celebrate-toggle">
+              <input type="checkbox" id="auto-celebrate-toggle" checked />
+              <span class="switch-track" aria-hidden="true">
+                <span class="switch-thumb"></span>
+              </span>
+              <span class="switch-label">Auto-Celebration Armed</span>
+            </label>
+
+            <div class="preview-actions">
+              <button type="button" id="preview-midnight-btn" class="btn btn-gold">
+                <span aria-hidden="true">🎆</span>
+                <span>Midnight State: 2027 Live!</span>
+              </button>
+              <button
+                type="button"
+                id="preview-ten-btn"
+                class="btn btn-secondary-glass"
+                title="Preview the final 10-second countdown into midnight"
+              >
+                <span aria-hidden="true">⏱️</span>
+                <span>Preview Final 10s</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAP GAME -->
+      <section id="tap-game" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Interactive Midnight Sky</span>
+            <h2 class="section-title">Sparkle &amp; Fireworks Play</h2>
+            <p class="section-desc">
+              Tap the golden orb or catch drifting balloons, lanterns, and star orbs to build your 2,027 milestone.
+            </p>
+          </div>
+
+          <!-- Floating HUD Panel -->
+          <div class="game-hud glass-card" aria-label="Sparkle Game Scoreboard">
+            <div class="hud-stats">
+              <div class="hud-stat">
+                <span class="hud-label">Sparkle Score</span>
+                <div class="hud-value-row">
+                  <span class="hud-value tabular-nums" id="sparkle-score">0</span>
+                  <span class="hud-target tabular-nums">/ 2,027</span>
+                </div>
+                <span class="milestone-tag" id="milestone-badge" hidden>✨ 2,027 Milestone!</span>
+              </div>
+
+              <div class="hud-stat hud-combo">
+                <span class="hud-label">Combo Multiplier</span>
+                <div class="hud-value-row">
+                  <span class="combo-pill tabular-nums" id="combo-multiplier">×1</span>
+                </div>
+                <div class="combo-decay-track" aria-hidden="true">
+                  <div class="combo-decay-fill" id="combo-decay-bar"></div>
+                </div>
+              </div>
+
+              <div class="hud-stat hud-mega">
+                <div class="mega-label-row">
+                  <span class="hud-label">Mega Burst</span>
+                  <span class="mega-count tabular-nums" id="mega-progress-text">0 / 100</span>
+                </div>
+                <div
+                  class="mega-progress-track"
+                  role="progressbar"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  id="mega-progressbar"
+                >
+                  <div class="mega-progress-fill" id="mega-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tap Arena with Floating Targets + Golden Orb -->
+          <div class="tap-arena glass-card" id="tap-arena">
+            <div class="floating-targets-layer" id="floating-targets-layer" aria-label="Floating bonus orbs"></div>
+
+            <div class="orb-stage">
+              <button
+                type="button"
+                id="launch-orb-btn"
+                class="golden-orb"
+                aria-label="Tap to Launch Fireworks"
+              >
+                <span class="orb-ripple orb-ripple-1" aria-hidden="true"></span>
+                <span class="orb-ripple orb-ripple-2" aria-hidden="true"></span>
+                <span class="orb-ripple orb-ripple-3" aria-hidden="true"></span>
+                <span class="orb-core">
+                  <span class="orb-icon" aria-hidden="true">✨</span>
+                  <span class="orb-title">Tap to Launch Fireworks</span>
+                  <span class="orb-hint">Rapid taps boost combo</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Effect Toggles & Wish Jar -->
+          <div class="game-controls-bar glass-card-secondary">
+            <div class="effect-toggles" role="group" aria-label="Sky visual effects">
+              <button
+                type="button"
+                class="chip-toggle is-active"
+                id="toggle-fireworks"
+                data-effect="fireworks"
+                aria-pressed="true"
+              >
+                <span aria-hidden="true">🎆</span> Fireworks
+              </button>
+              <button
+                type="button"
+                class="chip-toggle is-active"
+                id="toggle-confetti"
+                data-effect="confetti"
+                aria-pressed="true"
+              >
+                <span aria-hidden="true">✨</span> Confetti
+              </button>
+              <button
+                type="button"
+                class="chip-toggle is-active"
+                id="toggle-lanterns"
+                data-effect="lanterns"
+                aria-pressed="true"
+              >
+                <span aria-hidden="true">🏮</span> Lanterns
+              </button>
+            </div>
+
+            <button type="button" id="wish-jar-btn" class="btn btn-gold wish-jar-btn">
+              <span aria-hidden="true">🏺</span>
+              <span>Wish Jar</span>
+              <span class="wish-jar-count tabular-nums" id="wish-jar-count">0</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2026 BEST MOMENTS -->
+      <section id="moments-2026" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Gratitude &amp; Reflections</span>
+            <h2 class="section-title">2026 Best Moments</h2>
+            <p class="section-desc">
+              Capture a highlight worth carrying into 2027 and watch the reflection wall shimmer.
+            </p>
+          </div>
+
+          <div class="moments-layout">
+            <!-- Memory Composer Card (Secondary Indigo/Silver Glass) -->
+            <form class="moment-composer glass-card-secondary" id="moment-form">
+              <label for="moment-input" class="field-label">Your favorite 2026 memory</label>
+              <textarea
+                id="moment-input"
+                class="glass-input moment-textarea"
+                rows="3"
+                maxlength="180"
+                placeholder="Watching the sunrise after finishing my biggest goal of the year..."
+                required
+              ></textarea>
+              <div class="textarea-meta">
+                <span class="char-hint tabular-nums" id="moment-char-count">0 / 180</span>
+              </div>
+
+              <div class="moment-actions-row">
+                <div class="reaction-picker" role="radiogroup" aria-label="Choose a reaction badge">
+                  <button
+                    type="button"
+                    class="reaction-chip is-selected"
+                    data-reaction="sparkle"
+                    aria-checked="true"
+                    role="radio"
+                  >
+                    <span aria-hidden="true">✨</span> Sparkle
+                  </button>
+                  <button
+                    type="button"
+                    class="reaction-chip"
+                    data-reaction="trophy"
+                    aria-checked="false"
+                    role="radio"
+                  >
+                    <span aria-hidden="true">🏆</span> Trophy
+                  </button>
+                  <button
+                    type="button"
+                    class="reaction-chip"
+                    data-reaction="heart"
+                    aria-checked="false"
+                    role="radio"
+                  >
+                    <span aria-hidden="true">❤️</span> Heart
+                  </button>
+                </div>
+
+                <button type="submit" id="share-highlight-btn" class="btn btn-gold">
+                  <span aria-hidden="true">🌟</span>
+                  <span>Share Highlight</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Floating Reflection Wall -->
+            <div class="reflection-wall-card glass-card">
+              <div class="wall-header">
+                <h3 class="wall-title">Reflection Wall</h3>
+                <span class="wall-count tabular-nums" id="wall-count">0 memories</span>
+              </div>
+              <div class="reflection-wall" id="reflection-wall" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WISH GENERATOR -->
+      <section id="wish-generator" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Keepsake Greeting Studio</span>
+            <h2 class="section-title">2027 Wish Generator</h2>
+            <p class="section-desc">
+              Craft a bespoke New Year greeting, download it as a golden keepsake card, or send it directly.
+            </p>
+          </div>
+
+          <div class="wish-studio-grid">
+            <!-- Inputs Form -->
+            <div class="wish-form-card glass-card-secondary">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="sender-name" class="field-label">From (Sender Name)</label>
+                  <input
+                    type="text"
+                    id="sender-name"
+                    class="glass-input"
+                    maxlength="40"
+                    placeholder="e.g., Aarav"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="recipient-name" class="field-label">To (Recipient Name)</label>
+                  <input
+                    type="text"
+                    id="recipient-name"
+                    class="glass-input"
+                    maxlength="40"
+                    placeholder="e.g., Maya"
+                  />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="custom-wish-message" class="field-label">Custom Message</label>
+                <textarea
+                  id="custom-wish-message"
+                  class="glass-input wish-textarea"
+                  rows="4"
+                  maxlength="260"
+                  placeholder="Write your own heartfelt wish or click Generate AI Wish below..."
+                ></textarea>
+              </div>
+
+              <div class="wish-generator-actions">
+                <button type="button" id="generate-wish-btn" class="btn btn-gold">
+                  <span aria-hidden="true">🪄</span>
+                  <span>Generate AI Wish</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Shareable Wish Card -->
+            <div class="wish-preview-wrap">
+              <article class="wish-card glass-card" id="wish-card-preview" aria-label="Shareable 2027 Wish Card">
+                <div class="wish-card-border">
+                  <div class="wish-card-top">
+                    <span class="wish-crest" aria-hidden="true">✦ 2027 ✦</span>
+                    <span class="wish-kicker">HAPPY NEW YEAR</span>
+                  </div>
+
+                  <p class="wish-salutation" id="card-recipient">Dear Friend,</p>
+                  <p class="wish-body" id="card-message">
+                    May 2027 unfold with quiet confidence, radiant health, unforgettable adventures, and moments that glow long after midnight.
+                  </p>
+                  <p class="wish-signature" id="card-sender">— With warmest wishes</p>
+                </div>
+              </article>
+
+              <div class="wish-share-actions">
+                <button type="button" id="download-wish-png-btn" class="btn btn-gold">
+                  <span aria-hidden="true">⬇️</span>
+                  <span>Download PNG</span>
+                </button>
+                <button type="button" id="copy-wish-btn" class="btn btn-secondary-glass">
+                  <span aria-hidden="true">📋</span>
+                  <span>Copy Text</span>
+                </button>
+                <a
+                  id="whatsapp-share-btn"
+                  class="btn btn-whatsapp"
+                  href="https://wa.me/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span aria-hidden="true">💬</span>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Crafted for Midnight • Happy New Year 2027</p>
+        <p class="footer-note">All memories &amp; wish jar saves stay privately in your browser.</p>
+      </div>
+    </footer>
+
+    <!-- FULL-SCREEN MIDNIGHT "WELCOME 2027" BANNER -->
+    <div
+      id="midnight-banner"
+      class="midnight-banner"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="midnight-banner-title"
+      hidden
+    >
+      <div class="midnight-banner-card glass-card">
+        <button
+          type="button"
+          id="close-banner-btn"
+          class="banner-close-btn"
+          aria-label="Close Welcome 2027 banner"
+        >
+          ✕
+        </button>
+
+        <div class="banner-crest" aria-hidden="true">✦ 01 · 01 · 2027 ✦</div>
+        <h2 id="midnight-banner-title" class="banner-title">WELCOME 2027</h2>
+        <p class="banner-subtitle">
+          Midnight has arrived. Here’s to a radiant new chapter filled with courage, wonder, and golden celebrations.
+        </p>
+
+        <div class="banner-actions">
+          <button type="button" id="banner-share-btn" class="btn btn-gold">
+            <span aria-hidden="true">🥂</span>
+            <span>Share 2027 Celebration</span>
+          </button>
+          <button type="button" id="banner-salvo-btn" class="btn btn-secondary-glass">
+            <span aria-hidden="true">🎆</span>
+            <span>Fireworks Salvo</span>
+          </button>
+          <button type="button" id="banner-explore-btn" class="btn btn-ghost">
+            Explore Page
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessible Toast Region -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
